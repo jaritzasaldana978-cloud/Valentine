@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ashely 🍒</title>
+  <style>
+    :root{
+      --bg1:#2a0106;
+      --bg2:#7a0c18;
+      --red:#d90429;
+      --red2:#ff1f4a;
+      --pink:#ffccd5;
+      --card:#fff0f3;
+      --text:#2b0006;
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      color:var(--text);
+      overflow:hidden;
+      background:
+        radial-gradient(circle at 15% 20%, rgba(255,31,74,.35) 0%, transparent 45%),
+        radial-gradient(circle at 80% 30%, rgba(255,204,213,.18) 0%, transparent 55%),
+        radial-gradient(circle at 40% 95%, rgba(217,4,41,.25) 0%, transparent 55%),
+        linear-gradient(135deg, var(--bg1), var(--bg2));
+    }
+
+    /* subtle sparkle */
+    .sparkle{
+      position:fixed; inset:0; pointer-events:none;
+      background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px);
+      background-size: 26px 26px;
+      opacity:.22;
+      animation: drift 14s linear infinite;
+      z-index:0;
+    }
+    @keyframes drift{from{transform:translateY(0)} to{transform:translateY(26px)}}
+
+    /* floaties */
+    .floaty{
+      position:absolute;
+      font-size:30px;
+      opacity:.85;
+      filter: drop-shadow(0 10px 14px rgba(0,0,0,.25));
+      animation: floatUp linear infinite;
+      user-select:none;
+      z-index:1;
+    }
+    @keyframes floatUp{
+      from{transform:translateY(110vh) rotate(-8deg)}
+      to{transform:translateY(-25vh) rotate(12deg)}
+    }
+
+    /* scenes */
+    .scene{
+      position:fixed;
+      inset:0;
+      display:grid;
+      place-items:center;
+      padding:18px;
+      z-index:2;
+      transition: opacity .35s ease, transform .35s ease;
+    }
+    .hidden{
+      opacity:0;
+      pointer-events:none;
+      transform: translateY(10px);
+    }
+
+    /* intro screen */
+    .introWrap{
+      width:min(860px, 94vw);
+      text-align:center;
+      color:#fff;
+    }
+    .introTitle{
+      font-size:clamp(34px, 5vw, 60px);
+      margin:0 0 10px;
+      letter-spacing:.3px;
+      text-shadow: 0 18px 60px rgba(0,0,0,.35);
+    }
+    .introSub{
+      margin:0 auto 22px;
+      max-width:58ch;
+      font-size:clamp(16px, 2.2vw, 18px);
+      opacity:.92;
+    }
+    .bigCherry{
+      font-size:72px;
+      margin-bottom:10px;
+      animation: bob 1.9s ease-in-out infinite;
+      filter: drop-shadow(0 18px 40px rgba(0,0,0,.35));
+    }
+    @keyframes bob{50%{transform:translateY(-10px)}}
+
+    .tapCard{
+      width:min(560px, 92vw);
+      margin:0 auto;
+      padding:18px 16px;
+      border-radius:22px;
+      background: rgba(255,240,243,.12);
+      border:1px solid rgba(255,204,213,.35);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 30px 100px rgba(0,0,0,.25);
+    }
+
+    .btnRow{
+      display:flex;
+      justify-content:center;
+      gap:12px;
+      flex-wrap:wrap;
+      margin-top:14px;
+    }
+    button{
+      border:0;
+      padding:14px 22px;
+      border-radius:999px;
+      cursor:pointer;
+      font-weight:900;
+      font-size:16px;
+      box-shadow:0 14px 30px rgba(0,0,0,.22);
+      transition: transform .15s ease;
+    }
+    button:active{transform:scale(.98)}
+    .primary{
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      color:white;
+    }
+    .ghost{
+      background: rgba(255,255,255,.9);
+      color:#7a0c18;
+      border:2px solid rgba(255,204,213,.6);
+    }
+
+    /* main valentine card */
+    .card{
+      width:min(860px, 94vw);
+      padding:26px 22px 22px;
+      border-radius:28px;
+      background: linear-gradient(180deg, rgba(255,240,243,.96), rgba(255,240,243,.90));
+      border:2px solid rgba(255,204,213,.9);
+      box-shadow:0 30px 120px rgba(0,0,0,.40);
+      position:relative;
+      overflow:hidden;
+      text-align:center;
+    }
+    .badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 14px;
+      border-radius:999px;
+      background:#ffe1e8;
+      border:1px solid #ffb3c1;
+      font-weight:900;
+      color:#7a0c18;
+    }
+    h1{
+      margin:12px 0 6px;
+      font-size:clamp(28px, 4.2vw, 48px);
+      color:var(--red);
+    }
+    p{
+      margin:0 auto 14px;
+      max-width:66ch;
+      font-size:clamp(16px, 2.2vw, 18px);
+      line-height:1.45;
+    }
+
+    .ctaRow{
+      position:relative;
+      display:flex;
+      gap:12px;
+      justify-content:center;
+      flex-wrap:wrap;
+      padding-bottom:8px;
+      margin-top:10px;
+      min-height:58px;
+    }
+    #yes{
+      background: linear-gradient(135deg, var(--red), var(--red2));
+      color:white;
+    }
+    #no{
+      background:#fff;
+      color:#7a0c18;
+      border:2px solid #ffccd5;
+      position:relative;
+    }
+    .footer{
+      margin-top:10px;
+      font-size:13px;
+      opacity:.75;
+    }
+
+    /* confetti */
+    canvas{
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      display:none;
+      z-index:20;
+    }
+
+    /* music player hidden */
+    #playerHost{
+      position:fixed;
+      width:1px; height:1px;
+      left:-9999px; top:-9999px;
+      opacity:0;
+      pointer-events:none;
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkle"></div>
+
+  <!-- floating emojis -->
+  <div class="floaty" style="left:8%;  animation-duration:12s;">🍒</div>
+  <div class="floaty" style="left:22%; animation-duration:15s; font-size:26px; opacity:.7;">❤️</div>
+  <div class="floaty" style="left:40%; animation-duration:11s;">🍒</div>
+  <div class="floaty" style="left:62%; animation-duration:14s; font-size:28px;">💗</div>
+  <div class="floaty" style="left:78%; animation-duration:13s;">🍒</div>
+  <div class="floaty" style="left:90%; animation-duration:16s; font-size:24px; opacity:.7;">✨</div>
+
+  <canvas id="confetti"></canvas>
+
+  <!-- INTRO SCENE -->
+  <section class="scene" id="intro">
+    <div class="introWrap">
+      <div class="bigCherry">🍒</div>
+      <h2 class="introTitle">Ashely… tengo algo para ti</h2>
+      <p class="introSub">Toca el botón para empezar la vibra. Prometo que vale la pena 😌❤️</p>
+
+      <div class="tapCard">
+        <div style="font-weight:900; letter-spacing:.2px;">🎵 “Carita Linda” — Rauw Alejandro</div>
+        <div style="opacity:.85; margin-top:6px;">(La música empieza cuando tocas “Empezar”)</div>
+
+        <div class="btnRow">
+          <button class="primary" id="start">🍒 Empezar</button>
+          <button class="ghost" id="muteToggle" aria-pressed="false">🔊 Sonido: ON</button>
+        </div>
+
+        <div style="margin-top:10px; opacity:.75; font-size:12px;">
+          Tip: si estás en iPhone/iPad, esto es normal—la música requiere un toque.
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN SCENE -->
+  <section class="scene hidden" id="main">
+    <main class="card">
+      <div class="badge">🍒 Ashely + Jari • modo valentín activado ❤️</div>
+      <h1 id="title">Ashely… ¿quieres ser mi Valentín? 🍒</h1>
+      <p id="msg">No voy a hacerlo largo: me gustas mucho y me encantaría pasar este 14 contigo. ❤️ — Jari</p>
+
+      <div class="ctaRow">
+        <button id="yes">Sí 💖</button>
+        <button id="no">No 🙈</button>
+      </div>
+
+      <div class="footer" id="hint">P.D.: el botón “No” es tímido…</div>
+    </main>
+  </section>
+
+  <!-- Hidden music host -->
+  <div id="playerHost"></div>
+
+  <script>
+    const suNombre = "Ashely";
+    const tuNombre = "Jari";
+
+    // Music (YouTube). Autoplay with sound requires user interaction (your "Empezar" tap).
+    // NOTE: This uses a normal embed; on iOS it should play after the tap.
+    const YT_ID = "OajhPIFvusk"; // Carita Linda (as used before)
+    let isMuted = false;
+
+    // Text personalization
+    document.getElementById("title").textContent = `${suNombre}… ¿quieres ser mi Valentín? 🍒`;
+    document.getElementById("msg").textContent =
+      `No voy a hacerlo largo: me gustas mucho y me encantaría pasar este 14 contigo. ❤️ — ${tuNombre}`;
+
+    const intro = document.getElementById("intro");
+    const main = document.getElementById("main");
+    const playerHost = document.getElementById("playerHost");
+
+    function loadPlayer(){
+      // Force a fresh iframe load only after click
+      const muteParam = isMuted ? 1 : 0;
+      playerHost.innerHTML = `
+        <iframe
+          src="https://www.youtube.com/embed/${YT_ID}?autoplay=1&mute=${muteParam}&controls=0&rel=0&playsinline=1"
+          allow="autoplay; encrypted-media"
+          title="Music player"
+        ></iframe>
+      `;
+    }
+
+    document.getElementById("start").addEventListener("click", () => {
+      loadPlayer();
+      // Switch scenes
+      intro.classList.add("hidden");
+      main.classList.remove("hidden");
+    });
+
+    // Mute toggle (reloads player because simple iframe can’t be toggled reliably without YT API)
+    const muteBtn = document.getElementById("muteToggle");
+    muteBtn.addEventListener("click", () => {
+      isMuted = !isMuted;
+      muteBtn.textContent = isMuted ? "🔇 Sonido: OFF" : "🔊 Sonido: ON";
+      muteBtn.setAttribute("aria-pressed", String(isMuted));
+      // If player already loaded, reload it with new mute setting
+      if (playerHost.innerHTML.trim()) loadPlayer();
+    });
+
+    // No button runs away
+    const noBtn = document.getElementById("no");
+    noBtn.addEventListener("mouseenter", () => {
+      const area = noBtn.parentElement.getBoundingClientRect();
+      const btn = noBtn.getBoundingClientRect();
+      noBtn.style.position = "absolute";
+      noBtn.style.left = Math.random() * (area.width - btn.width) + "px";
+      noBtn.style.top  = Math.random() * (area.height - btn.height) + "px";
+      document.getElementById("hint").textContent = "…te dije 😭🍒";
+    });
+
+    // Yes celebration
+    document.getElementById("yes").addEventListener("click", () => {
+      document.getElementById("hint").textContent = "¡¡SÍ!! 🍒❤️ ok… oficialmente soy feliz. Captura esto 😌";
+      launchConfetti();
+    });
+
+    function launchConfetti(){
+      const canvas = document.getElementById("confetti");
+      const ctx = canvas.getContext("2d");
+      canvas.style.display = "block";
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+
+      const colors = ["#d90429","#ff1f4a","#ffccd5","#b11226","#ffffff"];
+      const pieces = Array.from({length:230}, () => ({
+        x: Math.random()*canvas.width,
+        y: -20 - Math.random()*canvas.height,
+        r: 3 + Math.random()*7,
+        vx: -2 + Math.random()*4,
+        vy: 2 + Math.random()*6,
+        c: colors[Math.floor(Math.random()*colors.length)]
+      }));
+
+      let t = 0;
+      (function frame(){
+        t++;
+        ctx.clearRect(0,0,canvas.width,canvas.height);
+        for(const p of pieces){
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.04;
+          ctx.fillStyle = p.c;
+          ctx.fillRect(p.x,p.y,p.r,p.r);
+        }
+        if(t<300) requestAnimationFrame(frame);
+        else canvas.style.display="none";
+      })();
+    }
+  </script>
+</body>
+</html>
